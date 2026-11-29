@@ -1,3 +1,4 @@
+
 # Stage 1: Build Vite production bundle
 FROM node:20-alpine AS builder
 
@@ -8,7 +9,6 @@ RUN npm ci
 
 COPY . .
 
-# Public build-time Vite configuration only (never pass backend secrets here)
 ARG VITE_API_BASE_URL=/api
 ARG VITE_GOOGLE_CLIENT_ID=
 ARG VITE_SOCKET_URL=
@@ -19,12 +19,15 @@ ENV VITE_SOCKET_URL=$VITE_SOCKET_URL
 
 RUN npm run build
 
-# Stage 2: Serve static bundle and reverse-proxy API + Socket.IO with Nginx
+# Stage 2: Nginx runtime
 FROM nginx:1.27-alpine AS runtime
 
 RUN rm -f /etc/nginx/conf.d/default.conf
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+COPY default.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=builder /app/dist /usr/share/nginx/html
+
+ENV BACKEND_URL=http://backend:5000
 
 EXPOSE 80
 
