@@ -24,7 +24,7 @@
   <a href="#screenshots">Screenshots</a> ·
   <a href="#production-deployment">Render Blueprint</a> ·
   <a href="server/API_DOCS.md">API Reference</a> ·
-  <a href="ASSESSMENT_WRITEUP.md">System Design Write-Up</a>
+  <a href="ASSESSMENT_WRITEUP.md">System Design Write-Up</a>  
 </p>
 
 </div>
